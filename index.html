@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZamOS 2026</title>
+<meta name="claude:search" content="Eski bir işletim sistemi masaüstünü taklit eden esprili bir zam geri sayım sayfası. 20 Aralık 23.59'a kadar geri sayar, ekranda zam söylentileriyle sürekli hata pencereleri açılır, 'Zammı al' düğmesi imleçten kaçar ve süre dolunca mavi hata ekranı çıkar. Turkuaz masaüstü, gri pencereler ve görev çubuğu var.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#008080;--gray:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#0a0a0a;--navy:#0a246a;--navy2:#3a6ea5;--amber:#ffcc33}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:#000;font:15px/1.4 Tahoma,Verdana,"Segoe UI",system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+.out{background:var(--gray);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--lo),inset 2px 2px #dfdfdf}
+.in{box-shadow:inset 1px 1px var(--lo),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px #dfdfdf}
+.btn{font:inherit;color:#000;background:var(--gray);border:0;padding:6px 16px;min-height:36px;min-width:84px;cursor:pointer;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--lo),inset 2px 2px #dfdfdf}
+.btn:active{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--lo)}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.tb{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;font-weight:700;padding:3px 3px 3px 6px;font-size:14px}
+.tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{width:22px;height:20px;min-width:0;min-height:0;padding:0;font:700 13px/1 Tahoma,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.icons{position:fixed;top:14px;left:10px;z-index:1;display:grid;gap:14px;width:96px}
+.ic{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:4px;cursor:pointer;color:#fff;font:13px/1.2 Tahoma,sans-serif;text-align:center;text-shadow:1px 1px 0 #000}
+.ic svg{width:40px;height:40px}
+.ic span{overflow-wrap:anywhere}
+.ic:focus-visible span{outline:1px dotted #fff;background:var(--navy)}
+@media(max-width:900px){.icons{display:none}}
+</style>
+<nav class="icons" aria-label="Masaüstü">
+<button class="ic" type="button" data-k="exe"><svg viewBox="0 0 40 40"><rect x="4" y="6" width="32" height="26" fill="#fff" stroke="#000" stroke-width="2"/><rect x="4" y="6" width="32" height="6" fill="#0a246a"/><text x="20" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#c00">₺</text></svg><span>zam.exe</span></button>
+<button class="ic" type="button" data-k="enf"><svg viewBox="0 0 40 40"><path d="M8 4h17l7 7v25H8z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M13 18h14M13 23h14M13 28h9" stroke="#888" stroke-width="2"/><path d="M22 24l12 12M34 24L22 36" stroke="#c00" stroke-width="3"/></svg><span>enflasyon_farkı.doc (bozuk)</span></button>
+<button class="ic" type="button" data-k="zip"><svg viewBox="0 0 40 40"><path d="M8 4h17l7 7v25H8z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="11" y="15" width="18" height="16" fill="#1d7a3a"/><path d="M11 20.3h18M11 25.6h18M17 15v16M23 15v16" stroke="#fff" stroke-width="1.2"/></svg><span>hakedis_min_250.xlsx</span></button>
+<button class="ic" type="button" data-k="bin"><svg viewBox="0 0 40 40"><path d="M10 12h20l-2 24H12z" fill="#ddd" stroke="#000" stroke-width="2"/><path d="M7 12h26M16 8h8" stroke="#000" stroke-width="2"/><path d="M16 17v15M20 17v15M24 17v15" stroke="#888" stroke-width="2"/></svg><span>Geri dönüşüm kutusu (umutlar)</span></button>
+</nav>
+
+<style>
+main{position:relative;z-index:2;min-height:calc(100svh - 42px);display:grid;place-items:center;padding:20px 12px 70px}
+.win{width:min(100%,640px);padding:3px}
+.body{padding:18px clamp(12px,3vw,26px) 16px;text-align:center}
+h1{font:700 clamp(28px,5.5vw,44px)/1.05 "Pixelify Sans",Tahoma,sans-serif;margin:4px 0 8px}
+.sub{margin:0 auto 16px;max-width:44ch}
+.lcd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#0c0f0a;padding:12px 10px 8px}
+.lcd div{display:grid;justify-items:center}
+.lcd b{font:400 clamp(44px,11vw,84px)/.9 VT323,ui-monospace,monospace;color:var(--amber);text-shadow:0 0 10px rgba(255,204,51,.55)}
+.lcd small{font:400 18px/1 VT323,ui-monospace,monospace;color:#c9a227;margin-top:4px}
+.tgt{font-size:14px;margin:10px 0 0;color:#333}
+.night{margin:10px 0 0;padding:8px 10px;background:#ffffe1;border:1px solid #000;font-size:14px;font-weight:700;text-align:start;display:flex;gap:8px;align-items:center}
+.night::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset -5px 2px 0 0 #0a246a}
+.ld{margin-top:16px;text-align:start}
+.ld p{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.bar{height:24px;padding:3px;background:#fff}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 10px,transparent 10px 12px);transition:width .6s}
+#st{font-size:13px;color:#333;margin-top:6px;min-height:1.4em}
+.act{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center;min-height:44px}
+#take{font-weight:700;padding:8px 22px;z-index:40;transition:left .18s ease-out,top .18s ease-out}
+#take.run{position:fixed}
+.score{font-size:14px}
+.score b{font-size:18px}
+#q{display:block;font-size:13px;color:#333;margin-top:2px;min-height:1.3em}
+</style>
+<main>
+<section class="win out" aria-label="Zamma kalan süre penceresi">
+<div class="tb"><span>zamma_kalan_sure.exe</span><button class="btn x" type="button" data-k="min" aria-label="Küçült">_</button><button class="btn x" type="button" data-k="max" aria-label="Büyüt">□</button><button class="btn x" type="button" data-k="close" aria-label="Kapat">×</button></div>
+<div class="body">
+<h1>Zamma kalan süre<span class="t27" hidden> (2027 sezonu)</span></h1>
+<p class="sub">Zam var dendi, ne zaman olacağı söylenmedi. Biz de saymaya başladık.</p>
+<div class="lcd in" role="timer" aria-live="off">
+<div><b id="d">00</b><small>GÜN</small></div>
+<div><b id="h">00</b><small>SAAT</small></div>
+<div><b id="m">00</b><small>DAKİKA</small></div>
+<div><b id="s">00</b><small>SANİYE</small></div>
+</div>
+<p class="tgt">Hedef: 20 Aralık <span id="yr">2026</span>, 23.59 (Türkiye saati)</p>
+<p class="night">Takvim 21 Aralık diyor ama yılın en uzun gecesi belli: 20 Aralık, zam gecesi.</p>
+<div class="ld">
+<p><span>Zam yükleniyor… Bilgisayarınızı kapatmayın.</span><span id="pct">%0</span></p>
+<div class="bar in"><i id="bar"></i></div>
+<div id="st">Başlatılıyor…</div>
+</div>
+<div class="act">
+<button class="btn" id="take" type="button">Zammı al</button>
+<span class="score">Kapatılan hata: <b id="n">0</b></span>
+</div>
+<span id="q">Açılan hata pencerelerini kapatmaya çalış. Zor değil, sadece sonsuz.</span>
+</div>
+</section>
+</main>
+
+<style>
+#dl{position:fixed;inset:0;z-index:30;pointer-events:none}
+.dlg{position:absolute;width:min(88vw,330px);padding:3px;pointer-events:auto;animation:pop .14s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.dlg .c{display:flex;gap:12px;align-items:flex-start;padding:14px 12px 6px;font-size:14px}
+.dlg .c p{margin:2px 0 0}
+.dlg .c small{display:block;color:#444;margin-top:6px;font-size:12px}
+.dlg .bs{display:flex;gap:8px;justify-content:center;padding:10px 10px 10px;flex-wrap:wrap}
+.ico{flex:none;width:34px;height:34px;display:grid;place-items:center;font:700 20px/1 Tahoma,sans-serif}
+.ico.err{border-radius:50%;background:#e00;color:#fff;border:2px solid #900}
+.ico.warn{background:linear-gradient(transparent 0 0);position:relative;color:#000}
+.ico.warn::before{content:"";position:absolute;inset:0;background:#ffd400;clip-path:polygon(50% 4%,98% 94%,2% 94%);z-index:-1}
+.ico.warn{z-index:0}
+.ico.info{border-radius:50%;background:#fff;color:#0a246a;border:2px solid #0a246a;font-family:Georgia,serif;font-style:italic}
+.prog{height:20px;padding:3px;background:#fff;margin:10px 0 2px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 10px,transparent 10px 12px)}
+</style>
+<div id="dl"></div>
+
+<style>
+.task{position:fixed;left:0;right:0;bottom:0;z-index:35;height:42px;display:flex;align-items:center;gap:6px;padding:3px 4px}
+.start{display:flex;align-items:center;gap:6px;font-weight:700;padding:4px 10px;min-width:0}
+.start::before{content:"";width:16px;height:16px;background:conic-gradient(#e33 0 25%,#3b3 0 50%,#fc0 0 75%,#36f 0);transform:skewX(-8deg)}
+.tick{flex:1;height:32px;overflow:hidden;display:flex;align-items:center;padding:0 4px;background:var(--gray)}
+.sd{flex:none;font-style:normal;font-weight:700;color:#fff;background:#c00;padding:0 10px;height:32px;display:grid;place-items:center;font-size:13px}
+.tr{display:flex;flex:none;width:max-content;white-space:nowrap;animation:scroll 80s linear infinite;font-size:14px}
+.tr span{flex:none;padding:0 22px;position:relative}
+.tr span::after{content:"•";position:absolute;right:-3px;color:#c00}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.clock{flex:none;padding:6px 10px;font-size:14px;height:32px;display:grid;place-items:center}
+.menu{position:fixed;left:4px;bottom:42px;z-index:36;width:250px;padding:3px;display:none}
+.menu.open{display:flex}
+.menu .side{width:30px;background:linear-gradient(0deg,var(--navy),var(--navy2));color:#fff;font:700 18px "Pixelify Sans",Tahoma,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;padding:8px 0}
+.menu ul{list-style:none;margin:0;padding:2px;flex:1}
+.menu button{display:block;width:100%;text-align:start;background:none;border:0;padding:10px 10px;font:inherit;cursor:pointer;min-height:40px}
+.menu button:hover,.menu button:focus-visible{background:var(--navy);color:#fff;outline:0}
+.menu li+li.sep{border-top:1px solid var(--lo);box-shadow:0 1px var(--hi);margin-top:2px}
+@media(max-width:600px){.clock,.sd{display:none}main{place-items:start center;padding-top:14px}}
+</style>
+<div class="menu out" id="menu" role="menu">
+<div class="side">ZamOS 2026</div>
+<ul>
+<li><button type="button" data-k="ask">Zam iste</button></li>
+<li><button type="button" data-k="calc">Enflasyon farkını hesapla</button></li>
+<li><button type="button" data-k="info">Son infolar</button></li>
+<li><button type="button" data-k="spk">SPK maaşlarını göster</button></li>
+<li class="sep"><button type="button" data-k="off">Bilgisayarı kapat</button></li>
+</ul>
+</div>
+<div class="task out">
+<button class="btn start" id="startb" type="button" aria-haspopup="menu" aria-expanded="false">Başlat</button>
+<em class="sd">SON DAKİKA</em><div class="tick in" aria-label="Son dakika haberleri"><div class="tr">
+<span>Utku kendi infosunun arkasında duruyor</span>
+<span>Kulis: Konu pazar sabahı serpme kahvaltıda halledilecek</span>
+<span>Taslak CB'nin önüne gelmek üzere</span>
+<span>SPK'daki bir arkadaş: Uzman yardımcısı 176, uzman 190 küsür</span>
+<span>Kulis: SPK ve BDDK kesin, Rekabet'te ekip hâlâ düşünüyor</span>
+<span>Maliyede bu işi hazırlayan bir ekip olduğu iddia edildi</span>
+<span>Emre yeniden inanır gibi oldu</span>
+<span>Grubun ortak açıklaması: Para lazım paraaaa</span>
+<span>20 Aralık Pazar: Uzaklara bakıp sigara içmeden önce son kontrol</span>
+<span>Utku kendi infosunun arkasında duruyor</span>
+<span>Kulis: Konu pazar sabahı serpme kahvaltıda halledilecek</span>
+<span>Taslak CB'nin önüne gelmek üzere</span>
+<span>SPK'daki bir arkadaş: Uzman yardımcısı 176, uzman 190 küsür</span>
+<span>Kulis: SPK ve BDDK kesin, Rekabet'te ekip hâlâ düşünüyor</span>
+<span>Maliyede bu işi hazırlayan bir ekip olduğu iddia edildi</span>
+<span>Emre yeniden inanır gibi oldu</span>
+<span>Grubun ortak açıklaması: Para lazım paraaaa</span>
+<span>20 Aralık Pazar: Uzaklara bakıp sigara içmeden önce son kontrol</span>
+</div></div>
+<div class="clock in" id="clk">00:00</div>
+</div>
+
+<style>
+.bsod{position:fixed;inset:0;z-index:60;background:#0000aa;color:#fff;display:none;padding:clamp(20px,6vw,80px);font:18px/1.5 ui-monospace,Consolas,monospace;overflow:auto}
+.done .bsod,.crash .bsod{display:block}
+.bsod .tmp,.crash .bsod .fin{display:none}
+.crash .bsod .tmp{display:revert}
+.crash .bsod span.tmp{display:inline}
+.boot{position:fixed;inset:0;z-index:61;background:#000;color:#fff;display:none;place-items:center;align-content:center;gap:14px;font:18px Tahoma,sans-serif}
+.boot b{font:700 clamp(36px,7vw,64px)/1 "Pixelify Sans",Tahoma,sans-serif;color:var(--amber)}
+.boot i{width:180px;height:14px;border:2px solid #888;background:repeating-linear-gradient(90deg,#000 0 20px,#3a6ea5 20px 40px,#000 40px 60px);background-size:180px 100%;animation:boot 1s linear infinite}
+@keyframes boot{to{background-position:180px 0}}
+.booting .boot{display:grid}
+.bsod h2{display:inline-block;background:#aaa;color:#0000aa;padding:0 10px;font:700 20px ui-monospace,monospace;margin:0 0 24px}
+.bsod p{max-width:62ch;margin:0 0 16px}
+.bsod .big{font:700 clamp(60px,12vw,120px)/1 ui-monospace,monospace;margin:0 0 20px}
+.bsod button{font:700 16px ui-monospace,monospace;background:#fff;color:#0000aa;border:0;padding:12px 18px;min-height:44px;cursor:pointer;margin-top:8px}
+</style>
+<div class="bsod" role="alertdialog" aria-label="Zam hatası">
+<p class="big">:(</p>
+<h2>ZamOS</h2>
+<p class="fin">En uzun gece başladı. Zam beklenmedik bir sorunla karşılaştı ve yeniden başlatılması gerekiyor.</p>
+<p class="tmp">Zam beklenmedik bir sorunla karşılaştı ve bilgisayarınızın yeniden başlatılması gerekiyor. Umutlarınız kaydedilemedi.</p>
+<p class="tmp">Zamma kalan süre (hâlâ işliyor): <span id="bcd"></span></p>
+<p>Durum kodu: <span id="code">GENEL_KURUL_SONRASI_HEMEN</span></p>
+<p class="fin">Ne yapmalı: Gelen kutusu, SMS ve banka uygulaması tek tek kontrol edilmeli. Zam "20'sinden hemen sonra" gelecekmiş. Mevzileri terk etmeyin.</p>
+<p class="tmp">Bu sorun devam ederse genel kurulu bekleyin. Bilgisayarınızı kapatmayın.</p>
+<p><span class="fin">Hata bilgileri toplanıyor</span><span class="tmp">Yeniden başlatılıyor</span>: <span id="bp">%0</span></p>
+<button class="fin" type="button" id="again">Seneye geri sayımı başlat</button>
+</div>
+<div class="boot" aria-hidden="true"><b>ZamOS 2026</b><span>Başlatılıyor…</span><i></i></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer: fine)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const M=["Özlük haklarını iyileştireceğiz","Zam var, tarihi yok","Hayallerimizle oynamayın","Neyse, inanır gibi oldum","Yani zam var mı yok mu?","Hakediş min 250","Sana yok abi, sana 200","Haftaya giriyor diyenler var","Çocuk yardımı 50 bin","Yılda 2 takım elbise","Haftada 1 karton sigara","Bu genel kurula mı kanka?","Para lazım paraaaa","Haftaya komisyon, 20'sinde genel kurul","Kendi infomun arkasındayım","Zam haberi yok mu?","SPK'daki bir arkadaş dedi ki","Biz yokmuşuz ama","Artık alsak da bitse bu çile","Denetim yapanlar alacak, müsterih olun","Maliyede bir ekip hazırlıyormuş","Ben tarihimi verdim, beklemedeyim","Pazar sabahı serpme kahvaltıda halledilecek","Baba bu nasıl bilgi","Taslak CB'nin önüne gelmek üzere","Ama'dan önceki mesaj olumsuz gibi","20'sinden hemen sonra","Umutlarımız hâlâ yıkılmadı","En son umutlar ölür","Mevzileri terk etmeyin!","Ekip hâlâ düşünüyor","Adam düz durarak 104 alıyor","Uzman yardımcısı 176, uzman 190 küsür","Enflasyon farkı bu zamdan önce mi sonra mı?"];
+const Q={1:"İlk hata kapandı. Mevzileri terk etmeyin.",5:"5 hata kapandı. Zam hâlâ komisyonda.",10:"10 oldu. Utku yeni info arıyor.",20:"20! Taslak CB'nin önüne geldi bile.",30:"30 hata. Serpme kahvaltıya sen de davetlisin.",50:"50! En son umutlar ölür.",100:"100! Hakediş min 250."};
+
+// ---- geri sayım ----
+// 20 Aralık 23.59 Türkiye saati (UTC+3) = 20:59 UTC
+const T26=Date.UTC(2026,11,20,20,59,0),T27=Date.UTC(2027,11,20,20,59,0);
+let target=T26,bsodT=null;
+const pad=x=>String(x).padStart(2,'0');
+const cells=[$('d'),$('h'),$('m'),$('s')];
+function tick(){
+  let ms=target-Date.now();
+  if(ms<=0){ms=0;if(!document.body.classList.contains('done'))bsod()}
+  const t=Math.floor(ms/1000);
+  [Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60].forEach((v,i)=>{const p=pad(v);if(cells[i].textContent!==p)cells[i].textContent=p});
+  $('bcd').textContent=Math.floor(t/86400)+' gün '+pad(Math.floor(t%86400/3600))+':'+pad(Math.floor(t%3600/60))+':'+pad(t%60);
+  const now=new Date();
+  $('clk').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+}
+const CODES=["UMUT_YETERSIZ","TASLAK_CB_ONUNDE_BEKLIYOR","EKIP_HALA_DUSUNUYOR","ENFLASYON_FARKI_BELIRSIZ","SERPME_KAHVALTI_ZAMAN_ASIMI","REKABET_LISTEDE_YOK","HAKEDIS_MIN_250_ASILDI","KAYNAK_DOGRULANAMADI"];
+let lastCrash=0,clicks=0,clickLimit=25+Math.floor(Math.random()*15);
+addEventListener('click',()=>{
+  const b=document.body;
+  if(b.classList.contains('done')||b.classList.contains('crash')||b.classList.contains('booting'))return;
+  if(++clicks>=clickLimit&&Date.now()-lastCrash>60000){clicks=0;clickLimit=25+Math.floor(Math.random()*15);crash(true)}
+});
+function crash(byClick){
+  const b=document.body;
+  if(b.classList.contains('done')||b.classList.contains('crash')||b.classList.contains('booting')){if(!byClick)setTimeout(crash,30000);return}
+  lastCrash=Date.now();
+  $('code').textContent=pick(CODES);
+  b.classList.add('crash');
+  let p=0;$('bp').textContent='%0';
+  const iv=setInterval(()=>{
+    p=Math.min(100,p+Math.ceil(Math.random()*9));$('bp').textContent='%'+p;
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        b.classList.remove('crash');
+        if(b.classList.contains('done'))return;
+        b.classList.add('booting');
+        setTimeout(()=>b.classList.remove('booting'),2200);
+      },600);
+    }
+  },350);
+  if(!byClick)setTimeout(crash,180000+Math.random()*120000);
+}
+setTimeout(crash,90000+Math.random()*60000);
+function bsod(){
+  document.body.classList.remove('crash','booting');
+  $('code').textContent='GENEL_KURUL_SONRASI_HEMEN';
+  document.body.classList.add('done');
+  let p=0;
+  clearInterval(bsodT);
+  bsodT=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*7));$('bp').textContent='%'+p;if(p>=100)clearInterval(bsodT)},400);
+}
+$('again').addEventListener('click',()=>{
+  target=T27;
+  document.body.classList.remove('done');
+  $('yr').textContent='2027';
+  document.querySelector('.t27').hidden=false;
+  tick();
+});
+tick();
+setInterval(tick,250);
+
+// ---- yükleme çubuğu ----
+const ST=["Taslak CB'nin önüne getiriliyor","Maliyedeki ekip hazırlıyor","Komisyondan geçiriliyor","Pazar sabahı serpme kahvaltıda görüşülüyor","Denetim yapanlar ayrıştırılıyor","Enflasyon farkı hesaplanıyor (önce mi sonra mı?)","SPK ve BDDK yüklendi, Rekabet bekleniyor","Özlük hakları iyileştiriliyor","Hakediş min 250 olarak ayarlanıyor","Umut önbelleği temizleniyor","Ekip hâlâ düşünüyor","Genel kurul tarihi doğrulanıyor"];
+let pct=11,hold=0;
+function load(){
+  if(hold>0){hold--;if(hold===0){pct=58+Math.floor(Math.random()*15);$('st').textContent='Hata: Kaynak doğrulanamadı. Geri alınıyor…'}}
+  else if(pct>=99){hold=4;$('st').textContent='Son adımlar tamamlanıyor… (Genel kurul bekleniyor)'}
+  else{pct=Math.min(99,pct+1+Math.floor(Math.random()*5));$('st').textContent=pick(ST)+'…'}
+  $('bar').style.width=pct+'%';$('pct').textContent='%'+pct;
+}
+load();setInterval(load,1400);
+
+// ---- hata pencereleri ----
+const dl=$('dl');
+const TITLES=[["err","Hata"],["warn","Uyarı"],["info","Bilgi"],["err","zam.exe"],["warn","Genel kurul"]];
+const BTNS=[["Tamam","Haftaya"],["Evet","Ocak'ta"],["Tamam","Yine de tamam"],["Kabul","Kabul"],["Tamam"],["Bekle","Biraz daha bekle"],["İnanıyorum","İnanır gibi oldum"]];
+let n=0,open=0;
+function closed(){
+  n++;$('n').textContent=n;
+  if(Q[n])$('q').textContent=Q[n];
+}
+function dialog(o){
+  const max=innerWidth<600?1:2;
+  if(!o.force&&open>=max)return null;
+  const [kind,title]=o.icon?[o.icon,o.title]:pick(TITLES);
+  const d=document.createElement('div');
+  d.className='dlg out';d.setAttribute('role','alertdialog');
+  const tb=document.createElement('div');tb.className='tb';
+  const ts=document.createElement('span');ts.textContent=o.title||title;tb.appendChild(ts);
+  const xb=document.createElement('button');xb.className='btn x';xb.type='button';xb.textContent='×';xb.setAttribute('aria-label','Kapat');tb.appendChild(xb);
+  const c=document.createElement('div');c.className='c';
+  const ic=document.createElement('div');ic.className='ico '+kind;ic.textContent=kind==='err'?'×':kind==='warn'?'!':'i';
+  const tx=document.createElement('div');
+  const p=document.createElement('p');p.textContent=o.msg;tx.appendChild(p);
+  if(o.code!==false){const sm=document.createElement('small');sm.textContent=o.small||('Hata kodu: 0x'+(Math.floor(Math.random()*0xffff)).toString(16).toUpperCase().padStart(4,'0')+'-20ARALIK');tx.appendChild(sm)}
+  if(o.prog){const pg=document.createElement('div');pg.className='prog in';const pi=document.createElement('i');pg.appendChild(pi);tx.appendChild(pg);o.prog(pi,p,d)}
+  c.append(ic,tx);
+  const bs=document.createElement('div');bs.className='bs';
+  (o.btns||pick(BTNS)).forEach(t=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=t;bs.appendChild(b)});
+  d.append(tb,c,bs);
+  dl.appendChild(d);
+  const w=d.offsetWidth,h=d.offsetHeight;
+  const lr=document.querySelector('.lcd').getBoundingClientRect();
+  const L={l:lr.left-8,t:lr.top-8,r:lr.right+8,b:lr.bottom+8};
+  const free=(x,y)=>x+w<L.l||x>L.r||y+h<L.t||y>L.b;
+  const maxX=Math.max(10,innerWidth-w-10),maxY=Math.max(10,innerHeight-52-h);
+  let x=o.center?(innerWidth-w)/2:10+Math.random()*(maxX-10);
+  let y=o.center?Math.max(10,(innerHeight-42-h)/2):10+Math.random()*(maxY-10);
+  for(let k=0;k<40&&!free(x,y);k++){x=10+Math.random()*(maxX-10);y=10+Math.random()*(maxY-10)}
+  if(!free(x,y)){
+    x=Math.min(maxX,Math.max(10,x));
+    y=L.b+h<=innerHeight-52?L.b:Math.max(10,L.t-h);
+  }
+  d.style.left=x+'px';d.style.top=y+'px';
+  open++;
+  const shut=()=>{if(!d.isConnected)return;d.remove();open--;if(o.onClose)o.onClose();else closed()};
+  d.addEventListener('click',e=>{if(e.target.closest('.btn'))shut()});
+  d._shut=shut;
+  return d;
+}
+function randomDlg(){
+  if(!document.body.classList.contains('done'))dialog({msg:pick(M)});
+  setTimeout(randomDlg,14000+Math.random()*10000);
+}
+setTimeout(randomDlg,innerWidth<600?9000:6000);
+
+// ---- kaçan düğme ----
+const take=$('take');
+let esc=0;const LIMIT=FINE?9:5;
+function flee(){
+  const r=take.getBoundingClientRect();
+  if(!take.classList.contains('run')){take.style.left=r.left+'px';take.style.top=r.top+'px';take.classList.add('run');void take.offsetWidth}
+  const w=r.width,h=r.height;
+  let x,y,k=0;
+  do{x=10+Math.random()*(innerWidth-w-20);y=10+Math.random()*(innerHeight-52-h-10);k++}while(k<20&&Math.hypot(x-r.left,y-r.top)<160);
+  take.style.left=x+'px';take.style.top=y+'px';
+  esc++;
+  if(esc===3)take.textContent='Zammı al (yakala)';
+  if(esc>=LIMIT)take.textContent='Tamam, tıkla';
+}
+if(FINE){
+  addEventListener('pointermove',e=>{
+    if(esc>=LIMIT||document.body.classList.contains('done'))return;
+    const r=take.getBoundingClientRect();
+    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    if(Math.abs(dx)<r.width/2+40&&Math.abs(dy)<r.height/2+40)flee();
+  });
+}
+function resetTake(){esc=0;take.classList.remove('run');take.style.left=take.style.top='';take.textContent='Zammı al'}
+take.addEventListener('click',()=>{
+  if(esc<LIMIT){flee();return}
+  take.disabled=true;
+  dialog({force:true,center:true,icon:'info',title:'Zam kuruluyor',msg:'Zam hesabınıza kuruluyor. Lütfen bekleyin…',code:false,btns:['İptal'],
+    prog:(bar,p,d)=>{let v=0;const iv=setInterval(()=>{v=Math.min(99,v+3+Math.random()*9);bar.style.width=v+'%';if(v>=99){clearInterval(iv);setTimeout(()=>{d._shut()},700)}},180)},
+    onClose:()=>{
+      dialog({force:true,center:true,icon:'err',title:'zam.exe yanıt vermiyor',msg:'zam.exe yanıt vermiyor. Ekip hâlâ düşünüyor.',btns:['Beklemeye devam et',"Genel kurula ilet"],onClose:()=>{closed();take.disabled=false;resetTake()}});
+    }});
+});
+
+// ---- simgeler, pencere düğmeleri, başlat menüsü ----
+const MSG={
+  exe:{icon:'err',title:'zam.exe',msg:'Bu uygulama 20 Aralık 23.59 öncesinde çalıştırılamaz.'},
+  enf:{icon:'err',title:'enflasyon_farkı.doc',msg:'Dosya bozuk. Zamdan önce mi sonra mı olduğu okunamadı.'},
+  zip:{icon:'err',title:'hakedis_min_250.xlsx',msg:'#DEĞER! Formül hazır, rakamlar eksik. Maliyedeki ekip hâlâ dolduruyor.'},
+  bin:{icon:'info',title:'Geri dönüşüm kutusu',msg:'Kutu boş. En son umutlar ölür.',code:false},
+  min:{icon:'warn',title:'Uyarı',msg:'Bu pencere küçültülemez. Beklentiler zaten yeterince küçük.'},
+  max:{icon:'warn',title:'Uyarı',msg:'Pencere büyütülemez. Önce maaşı büyütün.'},
+  close:{icon:'err',title:'Hata',msg:'Bu pencere kapatılamaz. Zam bekleniyor.',btns:['Tamam','Mevzileri terk etme']},
+  ask:{icon:'info',title:'Zam talebi',msg:'Talebiniz alındı. Sıra numaranız: 4.721. Tahmini bekleme: genel kuruldan hemen sonra.',code:false},
+  calc:{icon:'warn',title:'Hesap makinesi',msg:'Enflasyon farkı hesaplanıyor… Sonuç: Önce mi sonra mı belli değil.'},
+  info:{icon:'info',title:'Son infolar',msg:'Haftaya komisyon, 20 Aralık genel kurul. Kaynak infosunun arkasında duruyor.',code:false},
+  spk:{icon:'info',title:'SPK maaş tablosu',msg:'Uzman yardımcısı 176, uzman 190 küsür. Biz yokmuşuz ama.',code:false},
+  off:{icon:'err',title:'Kapatma',msg:'Bilgisayar kapatılamıyor. Umut.exe hâlâ çalışıyor.',btns:['Tamam','Zorla kapat']}
+};
+const menu=$('menu'),sb=$('startb');
+function toggleMenu(v){menu.classList.toggle('open',v);sb.setAttribute('aria-expanded',v)}
+sb.addEventListener('click',e=>{e.stopPropagation();toggleMenu(!menu.classList.contains('open'))});
+addEventListener('click',e=>{if(!e.target.closest('#menu'))toggleMenu(false)});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();toggleMenu(false);
+  const m=MSG[b.dataset.k];if(m)dialog(Object.assign({force:true},m));
+}));
+}
+</script>
+</body>
+</html>
